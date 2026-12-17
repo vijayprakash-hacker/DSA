@@ -29,10 +29,6 @@ class Solution {
             int node = (int) curr[0];
             double prob = curr[1];
 
-            if (node == end) {
-                return prob;
-            }
-
             if (prob < maxProb[node]) continue;
             for (double[] neighbor : adj.get(node)) {
                 int adjNode = (int) neighbor[0];
@@ -46,6 +42,6 @@ class Solution {
             }
         }
 
-        return 0.0;
+        return maxProb[end];
     }
 }
