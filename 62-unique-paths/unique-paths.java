@@ -1,19 +1,14 @@
 class Solution {
     public int uniquePaths(int m, int n) {
-        int[][] dp = new int[m][n];
-        return traverse(dp, m, n, 0, 0);
-    }
+        int[] dp = new int[n];
+        Arrays.fill(dp, 1);
 
-    private int traverse(int[][] dp, int m, int n, int i, int j) {
-        if (i == m || j == n) {
-            return 0;
-        } else if (i == m - 1 && j == n - 1) {
-            return 1;
-        } else if (dp[i][j] != 0) {
-            return dp[i][j];
+        for (int i = 1; i < m; i++) {
+            for (int j = 1; j < n; j++) {
+                dp[j] = dp[j] + dp[j - 1];
+            }
         }
 
-        dp[i][j] = traverse(dp, m, n, i + 1, j) + traverse(dp, m, n, i, j + 1);
-        return dp[i][j];
+        return dp[n - 1];
     }
 }
